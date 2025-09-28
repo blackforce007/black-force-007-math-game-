@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>অঙ্ক মাস্টার (Black Force 007)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,max-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --glass-bg: rgba(255,255,255,0.22);
+      --glass-dark: rgba(30,34,44,0.75);
+      --accent: #ff9800;
+      --btn-bg: rgba(255,255,255,0.7);
+      --btn-dark: rgba(40,44,60,0.7);
+      --shadow: 0 8px 32px 0 rgba(31,38,135,0.19);
+      --font: 'Montserrat', sans-serif;
+    }
+    body {
+      margin:0;
+      min-height:100vh;
+      background: linear-gradient(120deg, #c9d6ff, #e2e2e2 80%);
+      font-family: var(--font);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .5s;
+    }
+    body.dark {
+      background: linear-gradient(120deg, #232526, #414345 80%);
+      color: #f7e9c1;
+    }
+    .container {
+      background: var(--glass-bg);
+      box-shadow: var(--shadow);
+      border-radius: 18px;
+      padding: 28px 19px 20px 19px;
+      min-width:300px;
+      max-width:370px;
+      margin: 30px auto;
+      position: relative;
+      transition: background .5s;
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1.5px solid rgba(255,255,255,0.16);
+    }
+    body.dark .container {
+      background: var(--glass-dark);
+      color: #ffe082;
+    }
+    .header {
+      text-align:center;
+      margin-bottom: 10px;
+    }
+    .game-title {
+      font-size: 2em;
+      font-weight:900;
+      letter-spacing:1.2px;
+      color: #181c24;
+      margin-bottom:0;
+      margin-top:0;
+      text-shadow: 0 2px 10px #fff7;
+    }
+    .subtitle {
+      font-size:1em;
+      letter-spacing:1.5px;
+      color: #ff9800;
+      font-weight: 700;
+      margin-bottom:15px;
+      margin-top:2px;
+    }
+    body.dark .game-title { color: #fff; text-shadow:0 2px 10px #2228;}
+    .scoreboard {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .score, .best {
+      background: rgba(255,255,255,0.6);
+      box-shadow:0 2px 8px #0001;
+      border-radius: 11px;
+      min-width: 70px;
+      padding: 7px 0;
+      font-size: 1em;
+      font-weight:700;
+      text-align:center;
+      color: #473a2f;
+      letter-spacing:1px;
+      transition:background .4s;
+    }
+    .score-label, .best-label {
+      font-size:.78em;
+      font-weight:600;
+      color:#7b7b7b;
+      letter-spacing:2px;
+      display:block;
+      margin-bottom:2px;
+    }
+    body.dark .score, body.dark .best { background:rgba(40,44,60,0.7); color:#ffd740;}
+    body.dark .score-label, body.dark .best-label { color:#ffb300;}
+    .qbox {
+      background: rgba(255,255,255,0.45);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px #0001;
+      text-align:center;
+      font-size:1.38em;
+      font-weight:700;
+      padding: 19px 6px;
+      margin-bottom:13px;
+      letter-spacing:.5px;
+      min-height:48px;
+      color: #333;
+      transition: background .5s, color .4s;
+    }
+    body.dark .qbox { background:rgba(40,44,60,0.8); color: #ffe082;}
+    .input-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom:10px;
+      justify-content:center;
+    }
+    .ans-inp {
+      font-size:1.1em;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #bdbdbd;
+      outline:none;
+      flex:2;
+      background: rgba(255,255,255,0.82);
+      font-family: var(--font);
+      font-weight:700;
+      color: #333;
+      transition: background .3s, color .3s;
+    }
+    body.dark .ans-inp { background:rgba(40,44,60,0.7); color:#ffe082; border:1.5px solid #616161;}
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      gap:8px;
+      margin-bottom:6px;
+    }
+    .btn {
+      background: var(--btn-bg);
+      color: #473a2f;
+      font-size: 1em;
+      font-weight:700;
+      padding: 7px 18px;
+      border:none;
+      border-radius: 8px;
+      cursor:pointer;
+      box-shadow: 0 1px 4px #0001;
+      transition: background .18s, color .18s;
+      outline:none;
+    }
+    .btn:last-child { margin-right:0;}
+    .btn:active { background: #ffe0b2;}
+    body.dark .btn { background:var(--btn-dark); color:#ffb300;}
+    body.dark .btn:active { background: #222;}
+    .icon-btn { padding:7px 13px; font-size:1.1em; min-width:unset;}
+    .toggle-theme {
+      position:absolute;top:13px;right:9px;
+      background:rgba(0,0,0,0.05);
+      border: 1.4px solid #bdbdbd;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size:1.2em;
+      color: #757575;
+      cursor:pointer;
+      transition: background .3s;
+    }
+    body.dark .toggle-theme { color:#ffb300; border:1.4px solid #616161;}
+    .toggle-sound {
+      font-size: 1.1em;
+      margin-left: 7px;
+      cursor:pointer;
+      background:none;
+      border:none;
+      color:#ffa726;
+      vertical-align:middle;
+      transition:color .2s;
+    }
+    .toggle-sound.off { color:#bdbdbd;}
+    .popup-bg {
+      background:rgba(0,0,0,0.21);
+      position:fixed; left:0;top:0;right:0;bottom:0;
+      z-index:99;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .popup {
+      background:var(--glass-bg);
+      color: #222;
+      border-radius:13px;
+      box-shadow: 0 4px 24px #0004;
+      min-width:220px;
+      max-width:320px;
+      padding:21px 18px 13px 18px;
+      text-align:center;
+      position:relative;
+      font-size:1.09em;
+    }
+    body.dark .popup { background: #1a1c24; color: #fff;}
+    .close-btn {
+      position:absolute;top:7px;right:14px;
+      font-size:1.22em;
+      background:none;
+      border:none;
+      color:#888;
+      cursor:pointer;
+    }
+    .popup h2 { margin-top:0;}
+    .instruction-list {
+      text-align:left;
+      margin:0; padding-left:14px;
+    }
+    .confetti-canvas {
+      pointer-events:none;
+      position:fixed; left:0;top:0;right:0;bottom:0;
+      z-index:111;
+      width:100vw;height:100vh;
+      display:none;
+    }
+    @media (max-width: 500px) {
+      .container { max-width:99vw; padding:10px 2vw 15px 2vw;}
+      .qbox {font-size:1.09em;}
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+  <div class="container">
+    <button class="toggle-theme" title="Light/Dark">🌙</button>
+    <div class="header">
+      <h1 class="game-title">অঙ্ক মাস্টার</h1>
+      <div class="subtitle">Black Force 007</div>
+    </div>
+    <div class="scoreboard">
+      <div class="score"><span class="score-label">SCORE</span><span id="scoreNum">0</span></div>
+      <div class="best"><span class="best-label">BEST</span><span id="bestNum">0</span></div>
+    </div>
+    <div class="qbox" id="questionBox">লোড হচ্ছে...</div>
+    <div class="input-row">
+      <input class="ans-inp" id="ansInput" type="number" placeholder="উত্তর লিখুন" autocomplete="off" inputmode="numeric"/>
+      <button class="btn icon-btn" id="submitBtn">✔️</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn icon-btn" id="undoBtn" title="Undo Last">↩️ Undo</button>
+      <button class="btn icon-btn" id="infoBtn" title="How to play?">❓ Info</button>
+      <button class="btn icon-btn" id="restartBtn" title="Restart">🔄</button>
+      <button class="toggle-sound" id="soundBtn" title="Sound On/Off">🔊</button>
+    </div>
+  </div>
+  <div id="popup" style="display:none;"></div>
+  <audio id="correctSound" src="https://cdn.pixabay.com/audio/2022/07/26/audio_124bfa8bfa.mp3"></audio>
+  <audio id="wrongSound" src="https://cdn.pixabay.com/audio/2022/10/16/audio_1241a93025.mp3"></audio>
+  <audio id="victorySound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_11d9c4edc2.mp3"></audio>
+<script>
+const LEVELS = [
+  {min:2,max:10,ops:['+','-']},
+  {min:5,max:15,ops:['+','-','×']},
+  {min:10,max:40,ops:['+','-','×','÷']},
+  {min:25,max:70,ops:['+','-','×','÷']},
+  {min:40,max:120,ops:['+','-','×','÷']},
+  {min:80,max:250,ops:['+','-','×','÷']},
+];
+let score=0, best=0, level=0;
+let history = [];
+let soundOn = true;
+let gameOverFlag = false;
+let currentQ = {};
+const questionBox = document.getElementById('questionBox');
+const scoreNum = document.getElementById('scoreNum');
+const bestNum = document.getElementById('bestNum');
+const ansInput = document.getElementById('ansInput');
+const submitBtn = document.getElementById('submitBtn');
+const popupDOM = document.getElementById('popup');
+const correctSound = document.getElementById('correctSound');
+const wrongSound = document.getElementById('wrongSound');
+const victorySound = document.getElementById('victorySound');
+const confettiCanvas = document.getElementById('confettiCanvas');
+
+let theme = localStorage.getItem('themeAnk007') || 'light';
+
+function genQuestion() {
+  let l = Math.floor(score/5);
+  if(l>=LEVELS.length) l = LEVELS.length-1;
+  level = l;
+  let {min,max,ops} = LEVELS[l];
+  let op = ops[Math.floor(Math.random()*ops.length)];
+  let a = rand(min,max), b = rand(min,max);
+  let q = '', ans = 0;
+  if(op==='+') {b}`; }
+  if(op==='-') {
+    if(a<b) [a,b]=[b,a];
+    ans=a-b; q=`${a} - ${b}`;
+  }
+  if(op==='×') { ans=a*b; q=`${a} × ${b}`;}
+  if(op==='÷') {
+    ans = a;
+    q = `${a*b} ÷ ${b}`;
+    ans = a;
+  }
+  return {q,ans};
+}
+function rand(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function showQuestion(saveHist=true){
+  if(saveHist) history.push({score, q: {...currentQ}});
+  currentQ = genQuestion();
+  questionBox.textContent = "❓ " + currentQ.q + " = ?";
+  ansInput.value = '';
+  ansInput.focus();
+  gameOverFlag = false;
+  updateScore();
+}
+function updateScore(){
+  scoreNum.textContent = score;
+  if(score>best){
+    best=score;
+    localStorage.setItem('bestAnk007',best);
+  }
+  bestNum.textContent = best;
+}
+function answer(){
+  if(gameOverFlag) return;
+  let val = ansInput.value.trim();
+  if(val==='') return;
+  if(Number(val)===currentQ.ans){
+    score++;
+    if(soundOn) correctSound.play();
+    showQuestion();
+    if(score>0 && score%10===0) { // Victory at each 10
+      victoryAnim();
+    }
+  }else{
+    wrong();
+  }
+}
+function wrong(){
+  gameOverFlag=true;
+  if(soundOn) wrongSound.play();
+  showPopup(`<h2>😢 ভুল উত্তর!</h2><div style="font-size:1.15em;">সঠিক উত্তর ছিল: <b>${currentQ.ans}</b></div>
+  <br><div>আপনার স্কোর: <b>${score}</b></div>
+  <button class="btn" onclick="closePopup();restart();">আবার শুরু করুন</button>`);
+}
+function restart(){
+  score=0; history=[]; currentQ={};
+  showQuestion(false);
+}
+function undo(){
+  if(history.length){
+    let last = history.pop();
+    score = last.score;
+    currentQ = {...last.q};
+    questionBox.textContent = "❓ " + currentQ.q + " = ?";
+    ansInput.value = '';
+    gameOverFlag = false;
+    updateScore();
+  }
+}
+function showPopup(html){
+  popupDOM.innerHTML = `<div class="popup">${html}<button class="close-btn" onclick="closePopup()">×</button></div>`;
+  popupDOM.style.display='';
+}
+function closePopup(){ popupDOM.style.display='none'; ansInput.focus();}
+window.closePopup = closePopup;
+
+function setTheme(th){
+  theme=th;
+  if(th==='dark')document.body.classList.add('dark');
+  else document.body.classList.remove('dark');
+  localStorage.setItem('themeAnk007',theme);
+  document.querySelector('.toggle-theme').textContent = th==='dark'?'🌞':'🌙';
+}
+function toggleTheme(){ setTheme(theme==='light'?'dark':'light'); }
+document.querySelector('.toggle-theme').onclick = toggleTheme;
+setTheme(theme);
+
+function updateSoundBtn(){
+  let btn = document.getElementById('soundBtn');
+  btn.className = 'toggle-sound'+(soundOn?'':' off');
+  btn.textContent = soundOn?'🔊':'🔇';
+}
+document.getElementById('soundBtn').onclick = function(){
+  soundOn = !soundOn;
+  localStorage.setItem('soundAnk007',soundOn?'on':'off');
+  updateSoundBtn();
+};
+updateSoundBtn();
+
+document.getElementById('restartBtn').onclick = ()=>restart();
+document.getElementById('undoBtn').onclick = ()=>undo();
+document.getElementById('infoBtn').onclick = function(){
+  showPopup(
+    `<h2>কিভাবে খেলবেন?</h2>
+    <ul class="instruction-list">
+    <li>প্রতিবার একটি অঙ্কের প্রশ্ন আসবে।</li>
+    <li>উত্তর লিখে ✔️ বাটন বা এন্টার চাপুন।</li>
+    <li>ভুল উত্তর দিলে গেম শেষ!</li>
+    <li>Undo দিয়ে পূর্বের প্রশ্নে ফেরত যেতে পারবেন।</li>
+    <li>সাউন্ড অন/অফ করতে 🔊 বাটন দিন।</li>
+    <li>বেস্ট স্কোর সেভ থাকবে।</li>
+    </ul>
+    <div style="text-align:center;font-size:1.1em;">শুভকামনা! 🧮</div>
+    `
+  );
+};
+submitBtn.onclick = answer;
+ansInput.onkeydown = function(e){ if(e.key==='Enter') answer(); };
+
+// Touch support for answer submit
+ansInput.addEventListener('touchend',()=>{ ansInput.focus(); });
+
+function victoryAnim(){
+  if(soundOn) victorySound.play();
+  confetti();
+}
+
+// Confetti
+function confetti(){
+  confettiCanvas.width=window.innerWidth;
+  confettiCanvas.height=window.innerHeight;
+  confettiCanvas.style.display='block';
+  let ctx=confettiCanvas.getContext('2d');
+  let pieces = Array.from({length:55},()=>({
+    x:Math.random()*confettiCanvas.width,
+    y:Math.random()*-confettiCanvas.height,
+    r:7+Math.random()*8,
+    c:`hsl(${Math.random()*360},100%,55%)`,
+    d:2+Math.random()*2.5,
+    tilt:Math.random()*35
+  }));
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+    for(let p of pieces){
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,2*Math.PI);
+      ctx.fillStyle=p.c;
+      ctx.fill();
+    }
+  }
+  function update(){
+    for(let p of pieces){
+      p.y+=p.d;
+      p.x+=Math.sin((p.y+p.tilt)/30)*2;
+    }
+    pieces=pieces.filter(p=>p.y<confettiCanvas.height+32);
+  }
+  function anim(){
+    draw(); update();
+    t++;
+    if(pieces.length&&t<80)requestAnimationFrame(anim);
+    else confettiCanvas.style.display='none';
+  }
+  anim();
+}
+
+function loadBest(){
+  best = +localStorage.getItem('bestAnk007')||0;
+  soundOn = localStorage.getItem('soundAnk007')!=='off';
+}
+window.onload = ()=>{
+  loadBest();
+  restart();
+  // Mobile input auto focus fix (iOS)
+  setTimeout(()=>{ansInput.blur(); ansInput.focus();}, 400);
+};
+// Mobile: swipe left/right for undo/restart
+let touchStartX;
+questionBox.addEventListener('touchstart',e=>{
+  if(e.touches.length===1) touchStartX=e.touches[0].clientX;
+});
+questionBox.addEventListener('touchend',e=>{
+  if(!touchStartX)return;
+  let dx=e.changedTouches[0].clientX-touchStartX;
+  if(Math.abs(dx)>45){
+    if(dx<0) undo();
+    else restart();
+  }
+  touchStartX=null;
+});
+</script>
+</body>
+</html>
